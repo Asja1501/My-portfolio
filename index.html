@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Анастасия Киселёва • AI Портфолио</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0E0A1A;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #F5F0FF;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* HEADER */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(14, 10, 26, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 100;
+      padding: 16px 0;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      border-bottom: 1px solid rgba(180, 160, 255, 0.15);
+    }
+
+    .header.hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .header .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      border: 2px solid rgba(180, 150, 255, 0.3);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: #E4DCFF;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #D9C5FF;
+    }
+
+    /* LANGUAGE SWITCHER */
+    .lang-switcher {
+      display: flex;
+      gap: 6px;
+      background: rgba(30, 20, 55, 0.6);
+      border-radius: 30px;
+      padding: 4px;
+      border: 1px solid rgba(180, 150, 255, 0.25);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #B9A9E5;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: all 0.25s;
+      text-transform: uppercase;
+    }
+
+    .lang-btn:hover {
+      color: #EFE8FF;
+    }
+
+    .lang-btn.active {
+      background: #6D5BA0;
+      color: white;
+      box-shadow: 0 0 12px rgba(150, 120, 255, 0.4);
+    }
+
+    section {
+      padding: 100px 0;
+      scroll-margin-top: 80px;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 24px;
+      background: linear-gradient(to right, #F0EAFF, #CBB8FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .about-text {
+      flex: 1 1 500px;
+    }
+
+    .about-text h1 {
+      font-size: 3.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 24px;
+      color: #FFFFFF;
+    }
+
+    .highlight {
+      background: linear-gradient(135deg, #C7ADFF, #9F87FF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .about-text p {
+      font-size: 1.2rem;
+      color: #D1C4FF;
+      margin-bottom: 32px;
+      max-width: 550px;
+    }
+
+    .about-image {
+      flex: 0 0 280px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .avatar-frame {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #362A5C, #1A1130);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 40px rgba(100, 70, 200, 0.3);
+      overflow: hidden;
+      border: 2px solid rgba(200, 170, 255, 0.4);
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* TOOLS */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 28px;
+      margin-top: 32px;
+    }
+
+    .tool-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .tool-circle {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #3D2F65, #1E1535);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      color: #C7ADFF;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.5);
+      border: 1px solid rgba(180, 150, 255, 0.35);
+      transition: all 0.25s ease;
+      margin-bottom: 10px;
+    }
+
+    .tool-card:hover .tool-circle {
+      background: #3A2B60;
+      border-color: #B79AFF;
+      transform: scale(1.05);
+    }
+
+    .tool-name {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #EFE8FF;
+    }
+
+    .tool-popup {
+      position: absolute;
+      bottom: calc(100% + 16px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1F153B;
+      border: 1px solid #9F87FF;
+      border-radius: 20px;
+      padding: 14px 18px;
+      width: 200px;
+      color: #E9DFFF;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      backdrop-filter: blur(16px);
+      background: rgba(20, 10, 38, 0.9);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.6);
+      display: none;
+      z-index: 20;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .tool-card.active .tool-popup {
+      display: block;
+    }
+
+    @media (max-width: 600px) {
+      .tool-popup {
+        width: 160px;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* PORTFOLIO */
+    .portfolio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+      margin-top: 32px;
+    }
+
+    .portfolio-item {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      background: rgba(22, 15, 40, 0.6);
+      border-radius: 32px;
+      padding: 24px;
+      border: 1px solid rgba(180, 150, 255, 0.25);
+    }
+
+    .portfolio-img {
+      flex: 1 1 400px;
+      background: #1F1735;
+      border-radius: 24px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+    }
+
+    .portfolio-img img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .portfolio-info {
+      flex: 1 1 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .portfolio-info h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #F0E5FF;
+    }
+
+    /* FEEDBACK */
+    .feedback-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 48px;
+      margin-top: 24px;
+    }
+
+    .form-block {
+      flex: 2;
+      min-width: 300px;
+    }
+
+    .contact-links {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: rgba(20, 12, 35, 0.7);
+      border: 1px solid #4B3B72;
+      border-radius: 16px;
+      padding: 14px 18px;
+      color: #F5F0FF;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #B79AFF;
+      outline: none;
+      background: #1F1438;
+    }
+
+    .btn-submit {
+      background: #A084E8;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #0E0A1A;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-submit:hover {
+      background: #C4ADFF;
+      box-shadow: 0 0 20px #9F87FF;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(45, 32, 75, 0.7);
+      border: 1px solid #5E4A8C;
+      padding: 14px 22px;
+      border-radius: 40px;
+      color: #EFE8FF;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .social-btn:hover {
+      background: #5B4694;
+      border-color: #B79AFF;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid #2D214A;
+      color: #A799D0;
+    }
+
+    .footer-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin-top: 8px;
+      color: #C7ADFF;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      h2 { font-size: 2.2rem; }
+      .about-text h1 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="container">
+      <div class="logo">
+        <img class="logo-img" src="https://i.postimg.cc/XY8200ZS/photo-5122846466379549943-y.jpg" alt="Анастасия Киселёва">
+      </div>
+      <nav class="nav">
+        <div class="nav-links">
+          <a href="#about" data-i18n="nav.about">Обо мне</a>
+          <a href="#tools" data-i18n="nav.tools">Инструменты</a>
+          <a href="#portfolio" data-i18n="nav.portfolio">Портфолио</a>
+          <a href="#contact" data-i18n="nav.contact">Контакты</a>
+        </div>
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="lv">LV</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <div class="about-grid fade-up">
+          <div class="about-text">
+            <h1 data-i18n="about.title">Создаю визуальные <span class="highlight">смыслы будущего</span></h1>
+            <p data-i18n="about.desc">Графический дизайнер с фокусом на UI/UX и нейросети. Превращаю сложные идеи в чистые интерфейсы и айдентику. Работаю на стыке эстетики и AI-инструментов.</p>
+          </div>
+          <div class="about-image">
+            <div class="avatar-frame">
+              <img src="https://i.postimg.cc/yxZVD7S8/Group-37989.jpg" alt="Анастасия Киселёва">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="container fade-up">
+        <h2 data-i18n="tools.heading">⚡ Технологии & инструменты</h2>
+        <div class="tools-grid" id="toolsGrid"></div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="container fade-up">
+        <h2 data-i18n="portfolio.heading">✨ Лучшие работы</h2>
+        <div class="portfolio-stack">
+          <div class="portfolio-item">
+            <div class="portfolio-img">
+              <img src="https://i.postimg.cc/tCbw0krR/Ani-Manga-proekt.png" alt="AniManga проект">
+            </div>
+            <div class="portfolio-info">
+              <h3>AniManga — Mobile App Design</h3>
+              <p style="color:#CBB8FF; margin-bottom:12px;" data-i18n="portfolio.item1.desc1">Концепт современного мобильного приложения, созданный для фанатов азиатской культуры и объединяющий каталог манги, аниме-трекер и маркетплейс постеров.</p>
+              <p style="color:#A490E0;" data-i18n="portfolio.item1.desc2">Главная цель проекта — упаковать масштабный контент в чистый, интуитивно понятный интерфейс, где пользователь может легко переключаться между чтением, просмотром и покупками.</p>
+            </div>
+          </div>
+          <div class="portfolio-item">
+            <div class="portfolio-img">
+              <img src="https://i.postimg.cc/Z5V1xNxY/lending.png" alt="RaceCar лендинг">
+            </div>
+            <div class="portfolio-info">
+              <h3>RaceCar — Web Landing Page Design</h3>
+              <p style="color:#CBB8FF; margin-bottom:12px;" data-i18n="portfolio.item2.desc1">Концепт премиального промо-лендинга, посвященного культовому суперкару Lamborghini Aventador. Проект разработан как интерактивный экран для автомобильных энтузиастов и геймеров.</p>
+              <p style="color:#A490E0;" data-i18n="portfolio.item2.desc2">Главный фокус сделан на визуальную эстетику, динамику и быструю демонстрацию ключевых технических характеристик машины.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container fade-up">
+        <h2 data-i18n="contact.heading">📬 Начнём проект</h2>
+        <div class="feedback-row">
+          <div class="form-block">
+            <form id="contactForm" action="#" method="post">
+              <div class="input-group"><input type="text" data-i18n-placeholder="contact.name" placeholder="Имя" required></div>
+              <div class="input-group"><input type="email" data-i18n-placeholder="contact.email" placeholder="Email / Telegram" required></div>
+              <div class="input-group"><textarea rows="5" data-i18n-placeholder="contact.message" placeholder="Опишите проект..."></textarea></div>
+              <button type="submit" class="btn-submit" data-i18n="contact.submit">Отправить</button>
+            </form>
+          </div>
+          <div class="contact-links">
+            <a href="https://t.me/Meow6565" target="_blank" class="social-btn">
+              <i class="ph ph-telegram-logo" style="font-size:1.4rem;"></i> Telegram
+            </a>
+            <a href="https://wa.me/37128880601" target="_blank" class="social-btn">
+              <i class="ph ph-whatsapp-logo" style="font-size:1.4rem;"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p data-i18n="footer.copy">© 2026 Анастасия Киселёва</p>
+      <div class="footer-contacts">
+        <span>📧 anast15kisel@gmail.com</span>
+        <span>📱 +371 28880601</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // ===== ПЕРЕВОДЫ =====
+      const translations = {
+        ru: {
+          'nav.about': 'Обо мне',
+          'nav.tools': 'Инструменты',
+          'nav.portfolio': 'Портфолио',
+          'nav.contact': 'Контакты',
+          'about.title': 'Создаю визуальные <span class="highlight">смыслы будущего</span>',
+          'about.desc': 'Графический дизайнер с фокусом на UI/UX и нейросети. Превращаю сложные идеи в чистые интерфейсы и айдентику. Работаю на стыке эстетики и AI-инструментов.',
+          'tools.heading': '⚡ Технологии & инструменты',
+          'portfolio.heading': '✨ Лучшие работы',
+          'portfolio.item1.desc1': 'Концепт современного мобильного приложения, созданный для фанатов азиатской культуры и объединяющий каталог манги, аниме-трекер и маркетплейс постеров.',
+          'portfolio.item1.desc2': 'Главная цель проекта — упаковать масштабный контент в чистый, интуитивно понятный интерфейс, где пользователь может легко переключаться между чтением, просмотром и покупками.',
+          'portfolio.item2.desc1': 'Концепт премиального промо-лендинга, посвященного культовому суперкару Lamborghini Aventador. Проект разработан как интерактивный экран для автомобильных энтузиастов и геймеров.',
+          'portfolio.item2.desc2': 'Главный фокус сделан на визуальную эстетику, динамику и быструю демонстрацию ключевых технических характеристик машины.',
+          'contact.heading': '📬 Начнём проект',
+          'contact.name': 'Имя',
+          'contact.email': 'Email / Telegram',
+          'contact.message': 'Опишите проект...',
+          'contact.submit': 'Отправить',
+          'footer.copy': '© 2026 Анастасия Киселёва',
+          'tools.figma': 'UI/UX проектирование, прототипы и дизайн-системы.',
+          'tools.krita': 'Цифровая живопись и глубокая ретушь AI-арта.',
+          'tools.ibis': 'Быстрые скетчи и доработка на планшете.',
+          'tools.arena': 'Генерация концептов и визуальных текстур.',
+          'tools.gemini': 'Аналитика трендов и UX-сценарии.',
+          'tools.chatgpt': 'Стратегия контента и интерфейсные тексты.'
+        },
+        en: {
+          'nav.about': 'About',
+          'nav.tools': 'Tools',
+          'nav.portfolio': 'Portfolio',
+          'nav.contact': 'Contact',
+          'about.title': 'I create visual <span class="highlight">meanings of the future</span>',
+          'about.desc': 'Graphic designer focused on UI/UX and neural networks. I turn complex ideas into clean interfaces and identity. Working at the intersection of aesthetics and AI tools.',
+          'tools.heading': '⚡ Technologies & Tools',
+          'portfolio.heading': '✨ Best Works',
+          'portfolio.item1.desc1': 'A modern mobile app concept for Asian culture fans, combining a manga catalog, anime tracker, and poster marketplace.',
+          'portfolio.item1.desc2': 'The main goal is to pack large-scale content into a clean, intuitive interface where users can easily switch between reading, watching, and shopping.',
+          'portfolio.item2.desc1': 'A premium promo landing page concept dedicated to the iconic Lamborghini Aventador supercar. Designed as an interactive screen for car enthusiasts and gamers.',
+          'portfolio.item2.desc2': 'The focus is on visual aesthetics, dynamics, and quick demonstration of key technical specifications.',
+          'contact.heading': '📬 Let\'s start a project',
+          'contact.name': 'Name',
+          'contact.email': 'Email / Telegram',
+          'contact.message': 'Describe your project...',
+          'contact.submit': 'Send',
+          'footer.copy': '© 2026 Anastasia Kiselyova',
+          'tools.figma': 'UI/UX design, prototypes and design systems.',
+          'tools.krita': 'Digital painting and deep AI-art retouching.',
+          'tools.ibis': 'Quick sketches and tablet editing.',
+          'tools.arena': 'Concept generation and visual textures.',
+          'tools.gemini': 'Trend analytics and UX scenarios.',
+          'tools.chatgpt': 'Content strategy and interface texts.'
+        },
+        lv: {
+          'nav.about': 'Par mani',
+          'nav.tools': 'Rīki',
+          'nav.portfolio': 'Portfolio',
+          'nav.contact': 'Kontakti',
+          'about.title': 'Es radu vizuālas <span class="highlight">nākotnes nozīmes</span>',
+          'about.desc': 'Grafiskais dizainers ar fokusu uz UI/UX un neironu tīkliem. Es pārvēršu sarežģītas idejas tīros interfeisos un identitātē. Strādāju estētikas un AI rīku krustpunktā.',
+          'tools.heading': '⚡ Tehnoloģijas & rīki',
+          'portfolio.heading': '✨ Labākie darbi',
+          'portfolio.item1.desc1': 'Mūsdienīga mobilā lietotnes koncepcija Āzijas kultūras faniem, apvienojot mangu katalogu, anime trekeri un plakātu tirgu.',
+          'portfolio.item1.desc2': 'Galvenais mērķis ir iesaiņot plašu saturu tīrā, intuitīvā saskarnē, kur lietotājs var viegli pārslēgties starp lasīšanu, skatīšanos un iepirkšanos.',
+          'portfolio.item2.desc1': 'Premium veicināšanas galvenās lapas koncepcija, kas veltīta ikoniskajam Lamborghini Aventador superauto. Izstrādāts kā interaktīvs ekrāns auto entuziastiem un spēlētājiem.',
+          'portfolio.item2.desc2': 'Fokuss ir uz vizuālo estētiku, dinamiku un ātru galveno tehnisko raksturlielumu demonstrēšanu.',
+          'contact.heading': '📬 Sāksim projektu',
+          'contact.name': 'Vārds',
+          'contact.email': 'E-pasts / Telegram',
+          'contact.message': 'Aprakstiet savu projektu...',
+          'contact.submit': 'Nosūtīt',
+          'footer.copy': '© 2026 Anastasija Kiseļova',
+          'tools.figma': 'UI/UX dizains, prototipi un dizaina sistēmas.',
+          'tools.krita': 'Digitālā glezniecība un dziļa AI-mākslas retušēšana.',
+          'tools.ibis': 'Ātras skices un planšetdatora rediģēšana.',
+          'tools.arena': 'Koncepciju ģenerēšana un vizuālās tekstūras.',
+          'tools.gemini': 'Tendenču analītika un UX scenāriji.',
+          'tools.chatgpt': 'Satura stratēģija un interfeisa teksti.'
+        }
+      };
+
+      // ===== ИНСТРУМЕНТЫ =====
+      const toolsData = [
+        { name: "Figma", icon: "ph-figma-logo", descKey: "tools.figma" },
+        { name: "Krita", icon: "ph-paint-brush", descKey: "tools.krita" },
+        { name: "Ibis Paint X", icon: "ph-pencil-simple", descKey: "tools.ibis" },
+        { name: "Arena AI", icon: "ph-brain", descKey: "tools.arena" },
+        { name: "Gemini", icon: "ph-sparkle", descKey: "tools.gemini" },
+        { name: "ChatGPT", icon: "ph-chat-centered-text", descKey: "tools.chatgpt" }
+      ];
+
+      let currentLang = 'ru';
+
+      // ===== ФУНКЦИЯ ПЕРЕВОДА =====
+      function translate(lang) {
+        currentLang = lang;
+        const dict = translations[lang];
+        
+        // Переводим текст
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            if (key === 'about.title') {
+              el.innerHTML = dict[key];
+            } else {
+              el.textContent = dict[key];
+            }
+          }
+        });
+
+        // Переводим placeholder
+        document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key]) {
+            el.placeholder = dict[key];
+          }
+        });
+
+        // Обновляем описание инструментов
+        document.querySelectorAll('.tool-card').forEach(card => {
+          const descKey = card.getAttribute('data-tool-key');
+          const popup = card.querySelector('.tool-popup');
+          if (popup && descKey && dict[descKey]) {
+            popup.textContent = dict[descKey];
+          }
+        });
+
+        // Обновляем кнопки языка
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+      }
+
+      // ===== СОЗДАНИЕ СЕТКИ ИНСТРУМЕНТОВ =====
+      const grid = document.getElementById('toolsGrid');
+      if (grid) {
+        toolsData.forEach(tool => {
+          const card = document.createElement('div');
+          card.className = 'tool-card';
+          card.setAttribute('data-tool-key', tool.descKey);
+          card.innerHTML = `
+            <div class="tool-popup">${translations[currentLang][tool.descKey]}</div>
+            <div class="tool-circle">
+              <i class="ph ${tool.icon}"></i>
+            </div>
+            <span class="tool-name">${tool.name}</span>
+          `;
+          card.addEventListener('click', function(e) {
+            e.stopPropagation();
+            document.querySelectorAll('.tool-card.active').forEach(c => {
+              if (c !== this) c.classList.remove('active');
+            });
+            this.classList.toggle('active');
+          });
+          grid.appendChild(card);
+        });
+      }
+
+      // ===== ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА =====
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const lang = this.getAttribute('data-lang');
+          translate(lang);
+        });
+      });
+
+      // ===== ЗАКРЫТИЕ ПОПАПОВ =====
+      document.addEventListener('click', function(event) {
+        if (!event.target.closest('.tool-card')) {
+          document.querySelectorAll('.tool-card.active').forEach(c => c.classList.remove('active'));
+        }
+      });
+
+      // ===== АНИМАЦИИ =====
+      const fadeElements = document.querySelectorAll('.fade-up');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.2 });
+      fadeElements.forEach(el => observer.observe(el));
+
+      // ===== СКРЫТИЕ ХЕДЕРА =====
+      const header = document.getElementById('header');
+      let lastScrollY = window.scrollY;
+      window.addEventListener('scroll', () => {
+        const currentScroll = window.scrollY;
+        if (currentScroll > 80) {
+          header.classList.toggle('hidden', currentScroll > lastScrollY);
+        } else {
+          header.classList.remove('hidden');
+        }
+        lastScrollY = currentScroll;
+      });
+
+      // ===== ФОРМА =====
+      document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const messages = {
+          ru: 'Спасибо! Я свяжусь с вами в ближайшее время.',
+          en: 'Thank you! I will contact you soon.',
+          lv: 'Paldies! Es ar jums sazināšos tuvākajā laikā.'
+        };
+        alert(messages[currentLang]);
+      });
+
+      // ===== ПЛАВНЫЙ СКРОЛЛ =====
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === "#") return;
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
